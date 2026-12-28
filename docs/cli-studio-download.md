@@ -48,7 +48,7 @@ The failure count is only shown when at least one project failed.
 ## Notes
 
 - Output files are named `<projectId>.sb3`.
-- A `<projectId>.meta.json` sidecar is written for each project. It stores the last seen `history.modified` timestamp and `project_token`, so unchanged projects are skipped on subsequent runs — including rapid successive edits within the same modification timestamp.
+- A `<projectId>.meta.json` sidecar is written for each project. It stores the last seen `history.modified` timestamp and when the project was downloaded, so projects not modified since are skipped on subsequent runs. The project token is a short-lived credential and is not stored.
 - If a project token returns raw JSON instead of a zip, assets are fetched individually and repackaged.
 - Projects that fail to download are counted and reported in the summary line; the command continues with remaining projects.
 - Use `--no-skip-existing` to force re-download of all projects regardless of sidecar state.

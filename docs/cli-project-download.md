@@ -38,6 +38,6 @@ Done. Downloaded 1 project(s).
 ## Notes
 
 - The output file is named `<projectId>.sb3`.
-- A `<projectId>.meta.json` sidecar file is written alongside the `.sb3`. It stores the last seen `history.modified` timestamp and `project_token`, so subsequent runs can skip the download if nothing has changed — including rapid successive edits within the same modification timestamp.
+- A `<projectId>.meta.json` sidecar file is written alongside the `.sb3`. It stores the last seen `history.modified` timestamp and when the project was downloaded, so subsequent runs skip the download if the project was not modified since. The project token is a short-lived credential and is not stored.
 - If the project token returns raw JSON instead of a zip, assets are fetched individually and repackaged into a proper `.sb3`.
 - Use `--no-skip-existing` to force a fresh download regardless of the sidecar state.
